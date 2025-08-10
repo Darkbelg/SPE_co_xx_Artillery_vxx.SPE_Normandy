@@ -231,6 +231,9 @@ case "uav": {
 case "cc": {
 	[_bagsmall,_unit] call f_fnc_addBackpack;
 	(unitBackpack _unit) addItemCargoGlobal ["ToolKit",1];
+	(unitBackpack _unit) addMagazineCargoGlobal [_smokegrenade, 2];
+	(unitBackpack _unit) addMagazineCargoGlobal [_smokegrenadealt, 2];
+	(unitBackpack _unit) addItemCargoGlobal [_firstaid, 4];
 };
 
 // OTHERS

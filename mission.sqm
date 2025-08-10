@@ -12,7 +12,7 @@ class EditorData
 	};
 	class ItemIDProvider
 	{
-		nextID=12342;
+		nextID=12426;
 	};
 	class MarkerIDProvider
 	{
@@ -24,10 +24,10 @@ class EditorData
 	};
 	class Camera
 	{
-		pos[]={8253.4248,70.518517,5752.2046};
-		dir[]={-0.78515816,-0.50969362,-0.35176599};
-		up[]={-0.46514478,0.86035597,-0.20839383};
-		aside[]={-0.40886098,0,0.91259688};
+		pos[]={8333.7559,142.76515,5744.271};
+		dir[]={-0.84409058,-0.52110159,-0.12639776};
+		up[]={-0.51535952,0.85349309,-0.077172168};
+		aside[]={-0.14809421,-4.8486982e-08,0.98897868};
 	};
 };
 binarizationWanted=0;
@@ -37,9 +37,9 @@ addons[]=
 	"A3_Ui_F",
 	"WW2_SPE_Core_c_UI_Gui_c",
 	"A3_Characters_F",
-	"A3_Characters_F_Orange",
-	"WW2_SPE_Assets_c_Characters_Germans_c_GER_Wehrmacht",
+	"WW2_SPE_Assets_c_Characters_Germans_U1_c_GER_Wehrmacht",
 	"WW2_SPE_Core_c_EditorPreviews_c",
+	"WW2_SPE_Assets_c_Characters_Germans_c_GER_Wehrmacht",
 	"A3_Modules_F_Multiplayer",
 	"WW2_SPEX_Assets_c_Vehicles_Trucks_c_Bedford_MWD",
 	"WW2_SPEX_Assets_c_Vehicles_EditorPreviews_c",
@@ -75,20 +75,18 @@ class AddonsMetaData
 		};
 		class Item3
 		{
-			className="A3_Characters_F_Orange";
-			name="Arma 3 Orange - Characters and Clothing";
-			author="Bohemia Interactive";
-			url="https://www.arma3.com";
+			className="WW2_SPE_Assets_c_Characters_Germans_U1_c_GER_Wehrmacht";
+			name="WW2_SPE_Assets_c_Characters_Germans_U1_c_GER_Wehrmacht";
 		};
 		class Item4
 		{
-			className="WW2_SPE_Assets_c_Characters_Germans_c_GER_Wehrmacht";
-			name="WW2_SPE_Assets_c_Characters_Germans_c_GER_Wehrmacht";
+			className="WW2_SPE_Core_c_EditorPreviews_c";
+			name="WW2_SPE_Core_c_EditorPreviews_c";
 		};
 		class Item5
 		{
-			className="WW2_SPE_Core_c_EditorPreviews_c";
-			name="WW2_SPE_Core_c_EditorPreviews_c";
+			className="WW2_SPE_Assets_c_Characters_Germans_c_GER_Wehrmacht";
+			name="WW2_SPE_Assets_c_Characters_Germans_c_GER_Wehrmacht";
 		};
 		class Item6
 		{
@@ -138,7 +136,6 @@ class AddonsMetaData
 };
 dlcs[]=
 {
-	"ORANGE",
 	"SPE"
 };
 randomSeed=16285177;
@@ -149,6 +146,8 @@ class ScenarioData
 	class Header
 	{
 		gameType="Coop";
+		minPlayers=5;
+		maxPlayers=17;
 	};
 };
 class CustomAttributes
@@ -252,6 +251,7 @@ class Mission
 {
 	class Intel
 	{
+		overviewText="As artillery platoon fire at TRPs. Double FAK revive. Prio 1 Commandor, Prio 2 Gunner, Prio 3 driver, Prio 4 Medic. No artillery computer, No waypoint, No group markers.";
 		resistanceWest=0;
 		startWeather=0.27408198;
 		startWind=0.27499199;
@@ -310,7 +310,7 @@ class Mission
 			side="West";
 			class Entities
 			{
-				items=3;
+				items=5;
 				class Item0
 				{
 					dataType="Object";
@@ -436,23 +436,19 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={8225.2305,62.604755,5702.832};
-						angles[]={6.2066684,0.41896766,0};
+						position[]={8224.5811,62.563343,5702.292};
+						angles[]={0,0.48869219,0};
 					};
 					side="West";
-					flags=4;
+					flags=5;
 					class Attributes
 					{
-						skill=0.2;
-						rank="CORPORAL";
-						init="["""",this] call f_fnc_assignGear;";
-						name="UnitNATO_CO_UAV";
-						description="UAV Operator (AL-6)";
+						init="[""artoff_sch"",this] call f_fnc_assignGear;";
+						description="Driver";
 						isPlayable=1;
-						reportRemoteTargets=1;
 					};
-					id=10837;
-					type="B_soldier_UAV_06_F";
+					id=12342;
+					type="SPE_GER_Driver";
 					atlOffset=-3.8146973e-06;
 					class CustomAttributes
 					{
@@ -465,7 +461,7 @@ class Mission
 								class data
 								{
 									singleType="STRING";
-									value="Male05ENG";
+									value="SPE_Male02GER";
 								};
 							};
 						};
@@ -482,7 +478,143 @@ class Mission
 								};
 							};
 						};
-						nAttributes=2;
+						class Attribute2
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						nAttributes=3;
+					};
+				};
+				class Item3
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={8227,62.50811,5702.0498};
+					};
+					side="West";
+					flags=5;
+					class Attributes
+					{
+						init="[""artoff_sch"",this] call f_fnc_assignGear;";
+						description="Driver";
+						isPlayable=1;
+					};
+					id=12343;
+					type="SPE_GER_Driver";
+					atlOffset=-3.8146973e-06;
+					class CustomAttributes
+					{
+						class Attribute0
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="SPE_Male02GER";
+								};
+							};
+						};
+						class Attribute1
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.97000003;
+								};
+							};
+						};
+						class Attribute2
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						nAttributes=3;
+					};
+				};
+				class Item4
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={8229.5,62.30645,5700.5498};
+					};
+					side="West";
+					flags=5;
+					class Attributes
+					{
+						init="[""artoff_sch"",this] call f_fnc_assignGear;";
+						description="Driver";
+						isPlayable=1;
+					};
+					id=12344;
+					type="SPE_GER_Driver";
+					class CustomAttributes
+					{
+						class Attribute0
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="SPE_Male02GER";
+								};
+							};
+						};
+						class Attribute1
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=0.98000002;
+								};
+							};
+						};
+						class Attribute2
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						nAttributes=3;
 					};
 				};
 			};
@@ -521,18 +653,18 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={8245.5459,64.741684,5748.7256};
-						angles[]={0.023788838,5.45754,6.0782309};
+						position[]={8245.5,64.759781,5750.0498};
+						angles[]={6.2665176,5.45754,0.029984757};
 					};
 					side="West";
 					flags=6;
 					class Attributes
 					{
 						skill=0.2;
-						rank="SERGEANT";
-						init="["""",this] call f_fnc_assignGear;";
+						rank="LIEUTENANT";
+						init="[""artoff"",this] call f_fnc_assignGear;";
 						name="UnitNATO_ASL_SL";
-						description="Alpha - Squad Leader@Alpha";
+						description="Alpha - Commander@Alpha";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
@@ -595,9 +727,9 @@ class Mission
 					class Attributes
 					{
 						rank="SERGEANT";
-						init="["""",this] call f_fnc_assignGear;";
+						init="[""artoff_uo"",this] call f_fnc_assignGear;";
 						name="UnitNATO_A2_FTL";
-						description="Grenadier";
+						description="Gunner";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
@@ -660,9 +792,9 @@ class Mission
 					class Attributes
 					{
 						rank="SERGEANT";
-						init="["""",this] call f_fnc_assignGear;";
+						init="[""artoff_sch"",this] call f_fnc_assignGear;";
 						name="UnitNATO_A1_FTL";
-						description="Grenadier";
+						description="Driver";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
@@ -748,8 +880,8 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={8252.7207,64.923813,5754.8247};
-						angles[]={6.2765174,5.540791,0.0099949092};
+						position[]={8252.7197,64.923805,5754.8247};
+						angles[]={6.2765183,5.540792,0.010000736};
 					};
 					side="West";
 					flags=6;
@@ -758,7 +890,7 @@ class Mission
 						rank="SERGEANT";
 						init="["""",this] call f_fnc_assignGear;";
 						name="UnitNATO_BSL_SL";
-						description="Bravo - Squad Leader@Bravo";
+						description="Bravo - Commander@Bravo";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
@@ -792,7 +924,20 @@ class Mission
 								};
 							};
 						};
-						nAttributes=2;
+						class Attribute2
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						nAttributes=3;
 					};
 				};
 				class Item1
@@ -808,14 +953,44 @@ class Mission
 					class Attributes
 					{
 						rank="SERGEANT";
-						init="["""",this] call f_fnc_assignGear;";
+						init="[""artoff_uo"",this] call f_fnc_assignGear;";
 						name="UnitNATO_B2_FTL";
-						description="Grenadier";
+						description="Gunner";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
 					id=2692;
 					type="B_Soldier_TL_F";
+					class CustomAttributes
+					{
+						class Attribute0
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute1
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male04ENG";
+								};
+							};
+						};
+						nAttributes=2;
+					};
 				};
 				class Item2
 				{
@@ -830,14 +1005,31 @@ class Mission
 					class Attributes
 					{
 						rank="SERGEANT";
-						init="["""",this] call f_fnc_assignGear;";
+						init="[""artoff_sch"",this] call f_fnc_assignGear;";
 						name="UnitNATO_B1_FTL";
-						description="Grenadier";
+						description="Driver";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
 					id=10915;
 					type="B_Soldier_TL_F";
+					class CustomAttributes
+					{
+						class Attribute0
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						nAttributes=1;
+					};
 				};
 			};
 			class Attributes
@@ -876,7 +1068,7 @@ class Mission
 					class PositionInfo
 					{
 						position[]={8258.7178,64.905167,5761.6768};
-						angles[]={0.0099949092,5.4771738,0};
+						angles[]={0.010000736,5.4771748,0};
 					};
 					side="West";
 					flags=6;
@@ -885,7 +1077,7 @@ class Mission
 						rank="SERGEANT";
 						init="["""",this] call f_fnc_assignGear;";
 						name="UnitNATO_CSL_SL";
-						description="Charlie - Squad Leader@Charlie";
+						description="Charlie - Commander@Charlie";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
@@ -919,7 +1111,20 @@ class Mission
 								};
 							};
 						};
-						nAttributes=2;
+						class Attribute2
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						nAttributes=3;
 					};
 				};
 				class Item1
@@ -935,9 +1140,9 @@ class Mission
 					class Attributes
 					{
 						rank="SERGEANT";
-						init="["""",this] call f_fnc_assignGear;";
+						init="[""artoff_uo"",this] call f_fnc_assignGear;";
 						name="UnitNATO_C2_FTL";
-						description="Grenadier";
+						description="Gunner";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
@@ -947,6 +1152,19 @@ class Mission
 					class CustomAttributes
 					{
 						class Attribute0
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male04ENG";
+								};
+							};
+						};
+						class Attribute1
 						{
 							property="pitch";
 							expression="_this setpitch _value;";
@@ -959,7 +1177,20 @@ class Mission
 								};
 							};
 						};
-						nAttributes=1;
+						class Attribute2
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						nAttributes=3;
 					};
 				};
 				class Item2
@@ -975,14 +1206,31 @@ class Mission
 					class Attributes
 					{
 						rank="SERGEANT";
-						init="["""",this] call f_fnc_assignGear;";
+						init="[""artoff_sch"",this] call f_fnc_assignGear;";
 						name="UnitNATO_C1_FTL";
-						description="Grenadier";
+						description="Driver";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
 					id=10916;
 					type="B_Soldier_TL_F";
+					class CustomAttributes
+					{
+						class Attribute0
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						nAttributes=1;
+					};
 				};
 			};
 			class Attributes
@@ -1021,7 +1269,7 @@ class Mission
 					class PositionInfo
 					{
 						position[]={8265.7246,64.804047,5767.9229};
-						angles[]={0.013332055,5.5660901,6.2798557};
+						angles[]={0.013334315,5.5660815,6.2798514};
 					};
 					side="West";
 					flags=6;
@@ -1030,7 +1278,7 @@ class Mission
 						rank="SERGEANT";
 						init="["""",this] call f_fnc_assignGear;";
 						name="UnitNATO_DSL_SL";
-						description="Delta - Squad Leader@Delta";
+						description="Delta - Commander@Delta";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
@@ -1064,7 +1312,20 @@ class Mission
 								};
 							};
 						};
-						nAttributes=2;
+						class Attribute2
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						nAttributes=3;
 					};
 				};
 				class Item1
@@ -1080,14 +1341,44 @@ class Mission
 					class Attributes
 					{
 						rank="SERGEANT";
-						init="["""",this] call f_fnc_assignGear;";
+						init="[""artoff_uo"",this] call f_fnc_assignGear;";
 						name="UnitNATO_D2_FTL";
-						description="Grenadier";
+						description="Gunner";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
 					id=2717;
 					type="B_Soldier_TL_F";
+					class CustomAttributes
+					{
+						class Attribute0
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						class Attribute1
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male04ENG";
+								};
+							};
+						};
+						nAttributes=2;
+					};
 				};
 				class Item2
 				{
@@ -1102,14 +1393,31 @@ class Mission
 					class Attributes
 					{
 						rank="SERGEANT";
-						init="["""",this] call f_fnc_assignGear;";
+						init="[""artoff_sch"",this] call f_fnc_assignGear;";
 						name="UnitNATO_D1_FTL";
-						description="Grenadier";
+						description="Driver";
 						isPlayable=1;
 						reportRemoteTargets=1;
 					};
 					id=10917;
 					type="B_Soldier_TL_F";
+					class CustomAttributes
+					{
+						class Attribute0
+						{
+							property="acre_sys_radio_edenSetup";
+							expression="_this setVariable [""acre_sys_radio_setup"", _value, true]";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="[[""ACRE_PRC343"",[1,1]],[""ACRE_PRC152"",1],[""ACRE_PRC117F"",1]]";
+								};
+							};
+						};
+						nAttributes=1;
+					};
 				};
 			};
 			class Attributes
@@ -1147,8 +1455,8 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={8212.0215,62.679424,5720.7466};
-				angles[]={6.2631865,0.22802925,0.053282689};
+				position[]={8210.5,62.600029,5721};
+				angles[]={6.2665229,0.22802925,0.059928458};
 			};
 			name="B_RES_AIR";
 			id=6839;
@@ -1714,13 +2022,12 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={8240.5,64.619987,5771};
-				angles[]={0.013334315,6.2799387,0.0066671576};
+				position[]={8240.5,64.650002,5768.5};
+				angles[]={0.0099949092,6.2799387,0.0099949092};
 			};
 			name="B_RES_CAR_1";
 			id=12096;
 			type="ModuleRespawnVehicle_F";
-			atlOffset=-7.6293945e-06;
 			class CustomAttributes
 			{
 				class Attribute0
@@ -1861,13 +2168,12 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={8242.5,64.666679,5750};
-				angles[]={6.2698536,6.2810254,0.033322938};
+				position[]={8239,64.056694,5734};
+				angles[]={6.2498627,6.2810254,0.043306526};
 			};
 			name="B_RES_CAR_0";
 			id=12098;
 			type="ModuleRespawnVehicle_F";
-			atlOffset=7.6293945e-06;
 			class CustomAttributes
 			{
 				class Attribute0

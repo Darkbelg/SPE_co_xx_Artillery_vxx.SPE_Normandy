@@ -4,14 +4,18 @@ player addRating 100000;
 showSubtitles false; // No radio calls
 "Group" setDynamicSimulationDistance 1200;
 "Vehicle" setDynamicSimulationDistance 2500;
-//enableEngineArtillery false; 	// Disable Artillery Computer
-//onMapSingleClick "_shift";	// Disable Map Clicking
+enableEngineArtillery false; 	// Disable Artillery Computer
+onMapSingleClick "_shift";	// Disable Map Clicking
 //setApertureNew [1.5, 8, 14, 1]; // Less Dark Night
-f_var_AuthorUID = '76561197970695190'; // Allows GUID to access Admin/Zeus features in MP.
+f_var_AuthorUID = '76561198016469048'; // Allows GUID to access Admin/Zeus features in MP.
 //f_var_fogOverride = [[0,0,0],[0.1,0.005,100],[0.9,0.0155,0],[0.1,random 0.02,100]]; // Override default fog settings [[none],[Light],[heavy],[rand]].
 // ====================================================================================
 // F3 - Casualty Cap - Sides: west | east | resistance - Format: [SIDE,ENDING,<PERCENT>]
+f_param_CasMinToStart = 1;
+f_param_CasualtiesShow = true;
 [nil, 2] execVM "f\casualtiesCap\f_CasualtiesCapCheck.sqf";
+FAR_var_ReviveMode = 1;
+f_param_groupMarkers = 0;
 objectives = [];
 
 fnc_get_random_pos_in_rect = {
@@ -93,7 +97,7 @@ fnc_check_position = {
     diag_log format ["Position marker: %1", _position_marker_name];
 
     if (_closest_meters <= 150) then {
-        [west, [_position_marker_name, _closest_marker], ["Objective hit!", format ["Projectile hit near %1", _closest_marker], ""], objNull, "SUCCEEDED", -1, false] call BIS_fnc_taskCreate;
+        [west, [_position_marker_name, _closest_marker], ["Objective hit!", format ["Projectile hit near %1", (toUpper _closest_marker) regexReplace ["_", " "]], ""], objNull, "SUCCEEDED", -1, false] call BIS_fnc_taskCreate;
         objectives set [_closest_marker_index, [_closest_marker,((100 - (_closest_meters - 50)) + objectives#_closest_marker_index#1)]];
         if(objectives#_closest_marker_index#1 >= 100) then {
             [_closest_marker, "SUCCEEDED", true] call BIS_fnc_taskSetState;
@@ -102,16 +106,9 @@ fnc_check_position = {
 
     } else {
         if(_closest_meters <= 500) then {
-            [west, [_position_marker_name, _closest_marker], ["Objective mis!", format ["Projectile hit near %1", _closest_marker], ""], objNull, "FAILED", -1, false] call BIS_fnc_taskCreate;
+            [west, [_position_marker_name, _closest_marker], ["Objective mis!", format ["Projectile hit near %1",  (toUpper _closest_marker) regexReplace ["_", " "]], ""], objNull, "FAILED", -1, false] call BIS_fnc_taskCreate;
         };
     };
-
-    // [west, [_x], ["Provide fire support for this objective.", format ["Fire mission %1", _objective_name],""]] call BIS_fnc_taskCreate;
-
-    // _objective = "objective_area" call fnc_get_random_pos_in_rect;
-    // systemChat format ["Objective Area: %1", _objective];
-    // _objectiveMarker = createMarker [_objective_name, _objective];
-    // _objectiveMarker setMarkerType "hd_dot";
 };
 
 fnc_create_counter_attack = {
@@ -231,7 +228,7 @@ fnc_counter_attack_rockets = {
 	this setVariable ['BIS_fnc_initModules_disableAutoActivation', false, true];
 	this setVariable ['type','SPE_R_M8_A3_Module'];
 	this setVariable ['count',1];
-	this setVariable ['firingData',['rocket',4,10,5]];
+	this setVariable ['firingData',['rocket',1,1,1]];
 		","SPE_R_M8_A3_Module"];
 		private _moduleGroup = createGroup sideLogic; 
 		"SPE_ModuleBarrage_F" createUnit [ 
@@ -247,7 +244,7 @@ fnc_counter_attack_rockets = {
 	this setVariable ['BIS_fnc_initModules_disableAutoActivation', false, true];
 	this setVariable ['type','SPE_R_M8_A3_Module'];
 	this setVariable ['count',20];
-	this setVariable ['firingData',['rocket',4,10,5]];
+	this setVariable ['firingData',['rocket',1,1,1]];
 		","SPE_R_M8_A3_Module"];
 		private _moduleGroup = createGroup sideLogic; 
 		"SPE_ModuleBarrage_F" createUnit [ 
@@ -403,11 +400,7 @@ fnc_complete_all_objectives = {
 };
 
 if( isServer ) then {
-
-
-
     [] spawn {
-        sleep 1;
         sleep 600; // 10 minutes
         [] spawn fnc_create_objective;
         sleep 600; // 20 minutes
@@ -432,7 +425,6 @@ if( isServer ) then {
         [] spawn fnc_create_objective;
         sleep 60; // 55 minutes
         [] spawn fnc_create_objective;
-        sleep 1;
         while {true} do {
             _sum_total_points = 0;
             {
@@ -446,4 +438,18 @@ if( isServer ) then {
         };
         ["End1"] call BIS_fnc_endMissionServer; 
     };
+
+    addMissionEventHandler ["EntityKilled", {
+		params ["_killed", "_killer", "_instigator"];
+		// diag_log text format ["Killed: %1, Killer: %2, Instigator: %3", _killed, _killer, _instigator];
+		if(typeOf _killed == "SPEX_GER_Bedford_MWD") then {
+			[west,1] remoteExecCall ["f_fnc_updateCas", 2];
+		};
+		if(typeOf _killed == "SPE_leFH18") then {
+			[west,5] remoteExecCall ["f_fnc_updateCas", 2];
+		};
+		if(typeOf _killed == "SPEX_GER_Bedford_MWD_Fuel" || typeOf _killed == "SPEX_GER_Bedford_MWD_Repair" || typeOf _killed == "SPEX_GER_Bedford_MWD_Ammo") then {
+			[west,10] remoteExecCall ["f_fnc_updateCas", 2];
+		};
+	}];
 };

@@ -32,7 +32,7 @@ if (side group player != CIVILIAN) then {
 	<br/>Then draw two straight lines in order to create a triangle. Count the number of grids of each line to get the length.
 	<br/>Then apply Pythagoras formula. Now you will have a rough estimate of the distance to the TRP.
 	<br/>You are also supposed to take into account the height difference between you and the TRP. But i don't know the proper rules for this.
-	<br/>Use switch weapon mode to change the distance. Page up and down to change the angle. Shift plus one of the previous button to slowely change the angle.
+	<br/>Use switch weapon mode to change the distance. Page up and down to change the angle. Shift plus one of the previous button to slowly change the angle.
 	<br/>
 	<br/>Do not leave the AO.
 	<br/>
@@ -44,9 +44,9 @@ if (side group player != CIVILIAN) then {
 	<br/>You can hitch these to the trucks to move them.
 	<br/>However at high speeds trailor sway might happen.
 	<br/>
-	<br/>You have fuel,ammo and repair at your disposal. These can also tow. However they can not support a full team of driver, gunner and commander.
+	<br/>You have fuel,ammo and repair trucks at your disposal. These can also tow. However they can not support a full team of driver, gunner and commander.
 	<br/>
-	<br/>If a truck gets destroyed then that is one point.
+	<br/>If a truck gets destroyed then that is 1 point.
 	<br/>If an artillery piece gets destroyed then that is 5 points.
 	<br/>If a support vehicle gets destroyed then that is 10 points.
 	<br/>All vehicles will respawn on their original location within 30 seconds.

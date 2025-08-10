@@ -92,7 +92,7 @@ _pistolmag = "SPE_8Rnd_9x19_P08";
 _grenade = "SPE_Shg24_Frag";
 _grenadealt = "SPE_Shg24x7";
 _smokegrenade = "SPE_NB39";
-_smokegrenadealt = "SPE_NB39";
+_smokegrenadealt = "SPE_M39";
 
 // misc medical items.
 _firstaid = "SPE_GER_FirstAidKit";
@@ -307,6 +307,65 @@ switch (_typeOfUnit) do
 		_unit addMagazines [_chem,2];
 		[_unit, _binos2] call f_fnc_addWeapon;
 		_attachments = _attach_dc;
+	};
+
+	// LOADOUT: ARTILLERY OFFICER
+	case "artoff":
+	{
+		_unit forceAddUniform "U_SPE_GER_Art_leutnant";
+		_unit addVest "V_SPE_GER_FieldOfficer";
+		_unit addHeadgear "H_SPE_GER_ArtOfficerCap";
+		["cc"] call _backpack;
+		_unit setUnitTrait ["engineer",1];
+		_unit addMagazines [_smgmag, _defMags+2];
+		_unit addMagazines [_pistolmag, _defMags_tr];
+		_unit addMagazines [_smokegrenade, 2]; // Smoke grenades
+		_unit addMagazines [_smokegrenadealt, 2]; // Smoke grenades
+		_unit addItem _firstaid; // Extra first aid ki
+		
+		[_unit, _smg] call f_fnc_addWeapon;
+		[_unit, _pistol] call f_fnc_addWeapon;
+		[_unit, _binos1] call f_fnc_addWeapon;
+		
+
+	};
+
+	// LOADOUT: ARTILLERY OFFICER (UNTEROFFICER)
+	case "artoff_uo":
+	{
+		_unit forceAddUniform "U_SPE_GER_Art_unterofficer";
+		_unit addVest "V_SPE_GER_VestUnterofficer";
+		["cc"] call _backpack;
+		_unit setUnitTrait ["engineer",1];
+		_unit addMagazines [_smgmag, _defMags+2]; // 4 in uniform, 6 in vest
+		_unit addMagazines [_pistolmag, _defMags_tr]; // 2 in vest
+		_unit addMagazines [_smokegrenade, 2]; // SPE_NB39
+		_unit addMagazines [_smokegrenadealt, 2]; // SPE_M39
+		_unit addItem _firstaid; // Extra first aid kit
+		
+		[_unit, _smg] call f_fnc_addWeapon;
+		[_unit, _pistol] call f_fnc_addWeapon;
+		[_unit, _binos1] call f_fnc_addWeapon;
+		
+
+	};
+
+	// LOADOUT: ARTILLERY SCHUTZE
+	case "artoff_sch":
+	{
+		_unit forceAddUniform "U_SPE_GER_Art_schutze";
+		_unit addVest "V_SPE_GER_VestKar98";
+		["cc"] call _backpack;
+		_unit setUnitTrait ["engineer",1];
+		_unit addMagazines [_riflemag, _defMags *5];
+		_unit addMagazines [_grenade, _defMags_tr]; // SPE_Shg24
+		_unit addItem _firstaid; // Extra first aid kit
+		_unit addItem _flashHider; // SPE_ACC_K98_Bayo
+		
+		[_unit, _rifle] call f_fnc_addWeapon;
+		[_unit, _binos1] call f_fnc_addWeapon;
+		
+
 	};
 
 	// LOADOUT: MEDIC
