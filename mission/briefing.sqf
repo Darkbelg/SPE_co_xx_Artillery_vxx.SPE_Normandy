@@ -19,7 +19,8 @@ if (side group player != CIVILIAN) then {
 	<br/>Our forces are holding them at the red line. Anything in between is grey area.
 	<br/>
 	<br/>We are a artillery unit tasked with providing fire support to the front line.
-	<br/>You will get a destroy marker on the map and a task to accompany it. These will be considerd as TRP from now on. Your job is to land shots within at least a 150m radius. If you hit it within 50m it's an automatic success.
+	<br/>You will get a destroy marker on the map and a task to accompany it. These will be considered as TRP from now on. Your job is to land shots within at least a 150m radius. If you hit it within 50m it's an automatic success.
+	<br/>There are two ways TRP will be assigned to you. If you complete a TRP a new one will be assigned. If it takes too long to complete a TRP will automatically be added.
 	<br/>A dot will be placed on the map to show where you hit. And a task will show if the hit counts or not.
 	<br/>If two TRPs are close and hit they will only register for one. The closest one.
 	<br/>TRP does not have a time limit. The front line will not move.
@@ -27,7 +28,7 @@ if (side group player != CIVILIAN) then {
 	<br/>You will not be punished for firing a lot of shots.
 	<br/>However a counter reaction can happen if you complete rounds on a TRP. So make sure you are always ready to move.
 	<br/>
-	<br/>Here are the basiscs for direct fire artillery.
+	<br/>Here are the basics for direct fire artillery.
 	<br/>Draw a marker where you are on the map. Draw a line from the TRP through your position. Then use the compass to get the angle.
 	<br/>Then draw two straight lines in order to create a triangle. Count the number of grids of each line to get the length.
 	<br/>Then apply Pythagoras formula. Now you will have a rough estimate of the distance to the TRP.
@@ -42,7 +43,7 @@ if (side group player != CIVILIAN) then {
 	<br/>
 	<br/>You have 4 artillery pieces at your disposal.
 	<br/>You can hitch these to the trucks to move them.
-	<br/>However at high speeds trailor sway might happen.
+	<br/>However at high speeds trailer sway might happen.
 	<br/>
 	<br/>You have fuel,ammo and repair trucks at your disposal. These can also tow. However they can not support a full team of driver, gunner and commander.
 	<br/>
@@ -53,7 +54,7 @@ if (side group player != CIVILIAN) then {
 	<br/>
 	<br/><font size='18' color='#80FF00'>ENEMY FORCES</font>
 	<br/>101st rangers have been known to push through the front line and show up behind our lines.
-	<br/>While the fight has just begun. Expect some tanks to also show up behind our lines later.
+	<br/>While the fight has just begun, expect some tanks to also show up behind our lines later.
 	<br/>
 	<br/>Enemy is using planes to scout.
 	<br/>

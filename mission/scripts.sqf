@@ -401,29 +401,51 @@ fnc_complete_all_objectives = {
 
 if( isServer ) then {
     [] spawn {
-        sleep 600; // 10 minutes
+        sleep 300; // 5 minutes
         [] spawn fnc_create_objective;
-        sleep 600; // 20 minutes
+        _waitTime = time + 600;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 15 minutes
         [] spawn fnc_create_objective;
-        sleep 300; // 25 minutes
+        _waitTime = time + 300;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 20 minutes
         [] spawn fnc_create_objective;
-        sleep 300; // 30 minutes
+        _waitTime = time + 300;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 25 minutes
         [] spawn fnc_create_objective;
-        sleep 600; // 40 minutes
+        _waitTime = time + 600;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 35 minutes
         [] spawn fnc_create_objective;
-        sleep 300; // 45 minutes
+        _waitTime = time + 300;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 40 minutes
         [] spawn fnc_create_objective;
-        sleep 300; // 50 minutes
+        _waitTime = time + 300;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 45 minutes
         [] spawn fnc_create_objective;
-        sleep 60; // 51 minutes
+        _waitTime = time + 60;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 46 minutes
         [] spawn fnc_create_objective;
-        sleep 60; // 52 minutes
+        _waitTime = time + 60;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 47 minutes
         [] spawn fnc_create_objective;
-        sleep 60; // 53 minutes
+        _waitTime = time + 60;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 48 minutes
         [] spawn fnc_create_objective;
-        sleep 60; // 54 minutes
+        _waitTime = time + 60;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 49 minutes
         [] spawn fnc_create_objective;
-        sleep 60; // 55 minutes
+        _waitTime = time + 60;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
+        // 50 minutes
         [] spawn fnc_create_objective;
         while {true} do {
             _sum_total_points = 0;
