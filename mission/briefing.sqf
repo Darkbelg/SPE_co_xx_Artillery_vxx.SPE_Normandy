@@ -20,10 +20,12 @@ if (side group player != CIVILIAN) then {
 	<br/>
 	<br/>We are a artillery unit tasked with providing fire support to the front line.
 	<br/>You will get a destroy marker on the map and a task to accompany it. These will be considered as TRP from now on. Your job is to land shots within at least a 150m radius. If you hit it within 50m it's an automatic success.
-	<br/>There are two ways TRP will be assigned to you. If you complete a TRP a new one will be assigned. If it takes too long to complete a TRP will automatically be added.
+	<br/>You will be assigned one TRP at a time. Once you hit it successfully you will be assigned a new one.
 	<br/>A dot will be placed on the map to show where you hit. And a task will show if the hit counts or not.
 	<br/>If two TRPs are close and hit they will only register for one. The closest one.
 	<br/>TRP does not have a time limit. The front line will not move.
+	<br/>
+	<br/>A perfect platoon can do 6 TRPs in an hour.
 	<br/>
 	<br/>You will not be punished for firing a lot of shots.
 	<br/>However a counter reaction can happen if you complete rounds on a TRP. So make sure you are always ready to move.
@@ -35,7 +37,7 @@ if (side group player != CIVILIAN) then {
 	<br/>You are also supposed to take into account the height difference between you and the TRP. But i don't know the proper rules for this.
 	<br/>Use switch weapon mode to change the distance. Page up and down to change the angle. Shift plus one of the previous button to slowly change the angle.
 	<br/>
-	<br/>Do not leave the AO.
+	<br/>Do not leave the AO. Unless instructed otherwise.
 	<br/>
 	<br/>%1 <!--- Casualties Cap --->
 	<br/><font size='18' color='#80FF00'>FRIENDLY FORCES</font>

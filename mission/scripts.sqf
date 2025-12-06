@@ -112,36 +112,29 @@ fnc_check_position = {
 };
 
 fnc_create_counter_attack = {
-    _qrf_force = floor (random 5);
+    _qrf_force = floor (random 4);
 
-    if(time > 1800) then {
-        _qrf_force = floor (random 6);
-    };
+    // if(time > 1800) then {
+    //     _qrf_force = floor (random 6);
+    // };
     diag_log format ["Counter attack force: %1", _qrf_force];
     sleep (60 + random 30);
     switch (_qrf_force) do {
         case 1: {
-            diag_log "fnc_counter_attack_gi";
-            [] spawn fnc_counter_attack_gi;
-        };
-        case 2: {
             diag_log "fnc_counter_attack_bombing_run";
             [] spawn fnc_counter_attack_bombing_run;
         };
-        case 3: {
+        case 2: {
             diag_log "fnc_counter_attack_rockets";
             [] spawn fnc_counter_attack_rockets;
         };
-        case 4: {
+        case 3: {
             diag_log "fnc_counter_attack_artillery";
             [] spawn fnc_counter_attack_artillery;
         };
-        case 5: {
-            diag_log "fnc_counter_attack_tank";
-            [] spawn fnc_counter_attack_tank;
-        };
         default {
-            diag_log "No Counter attack";
+            diag_log "fnc_counter_attack_gi";
+            [] spawn fnc_counter_attack_gi;
          };
     };
 };
@@ -322,7 +315,7 @@ fnc_counter_attack_tank = {
     _target_arr = selectRandom ((playableUnits + switchableUnits) select {alive _x && isTouchingGround _x});
     _target_arr_position = getPos _target_arr;
 
-    _gi_spawn_position = [_target_arr_position, 500, 1000] call BIS_fnc_findSafePos;
+    _gi_spawn_position = [_target_arr_position, 1000, 2000] call BIS_fnc_findSafePos;
 
     [_gi_spawn_position, _target_arr_position getDir _gi_spawn_position, "SPE_M4A0_75_Early", independent] call BIS_fnc_spawnVehicle params ["_vehicle", "_crew", "_grp"];
     sleep 1;
@@ -399,66 +392,45 @@ fnc_complete_all_objectives = {
     } forEach objectives;
 };
 
+gameEnding = false;
+testEnding = false;
+
 if( isServer ) then {
     [] spawn {
-        sleep 300; // 5 minutes
+        sleep 1;
+        {
+            _x spawn fnc_add_projectiles_events;
+        } forEach [art_0, art_1, art_2, art_3];
+    };
+
+    [] spawn {
+        sleep 300;
         [] spawn fnc_create_objective;
-        _waitTime = time + 600;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 15 minutes
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 && gameEnding == false) exitwith {true};false};
         [] spawn fnc_create_objective;
-        _waitTime = time + 300;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 20 minutes
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 && gameEnding == false) exitwith {true};false};
         [] spawn fnc_create_objective;
-        _waitTime = time + 300;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 25 minutes
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 && gameEnding == false) exitwith {true};false};
         [] spawn fnc_create_objective;
-        _waitTime = time + 600;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 35 minutes
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 && gameEnding == false) exitwith {true};false};
         [] spawn fnc_create_objective;
-        _waitTime = time + 300;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 40 minutes
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 && gameEnding == false) exitwith {true};false};
         [] spawn fnc_create_objective;
-        _waitTime = time + 300;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 45 minutes
-        [] spawn fnc_create_objective;
-        _waitTime = time + 60;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 46 minutes
-        [] spawn fnc_create_objective;
-        _waitTime = time + 60;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 47 minutes
-        [] spawn fnc_create_objective;
-        _waitTime = time + 60;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 48 minutes
-        [] spawn fnc_create_objective;
-        _waitTime = time + 60;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 49 minutes
-        [] spawn fnc_create_objective;
-        _waitTime = time + 60;
-        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100 || time >= _waitTime) exitwith {true};false};
-        // 50 minutes
-        [] spawn fnc_create_objective;
-        while {true} do {
-            _sum_total_points = 0;
-            {
-                _x params ["_marker_name", "_total_points"];
-                _sum_total_points = _sum_total_points + _total_points;
-            } forEach objectives;
-            if( _sum_total_points >= (100*count (objectives))) then {
-                break;
-            };
-            sleep 5;
-        };
+        gameEnding = true;
+        waitUntil { sleep 1; if(objectives#((count objectives)-1)#1 >= 100) exitwith {true};false};
         ["End1"] call BIS_fnc_endMissionServer; 
+    };
+
+    [] spawn {
+        sleep 1;
+        waitUntil{sleep 1;if(time > 3600 && gameEnding == false || testEnding == true) exitWith {true}; false};
+        [[west,"HQ"],"An emeny platoon of tanks has broken through. Pull back south immediately! Accross the AO line."] remoteExec ["sideChat",0];
+        gameEnding = true;
+        [] spawn fnc_counter_attack_tank;
+        [] spawn fnc_counter_attack_tank;
+        [] spawn fnc_counter_attack_tank;
+        [] spawn fnc_counter_attack_tank;
+        [west, "pull_back", ["An emeny platoon of tanks has broken through. Pull back south immediately!. Accross the AO line.", "An emeny platoon of tanks has broken through. Pull back south immediately!. Accross the AO line.",""], objNull, "CREATED", -1, false] call BIS_fnc_taskCreate;
     };
 
     addMissionEventHandler ["EntityKilled", {

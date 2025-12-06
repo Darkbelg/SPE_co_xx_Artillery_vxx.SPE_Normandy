@@ -12,22 +12,22 @@ class EditorData
 	};
 	class ItemIDProvider
 	{
-		nextID=12426;
+		nextID=12439;
 	};
 	class MarkerIDProvider
 	{
-		nextID=296;
+		nextID=297;
 	};
 	class LayerIndexProvider
 	{
-		nextID=570;
+		nextID=600;
 	};
 	class Camera
 	{
-		pos[]={8333.7559,142.76515,5744.271};
-		dir[]={-0.84409058,-0.52110159,-0.12639776};
-		up[]={-0.51535952,0.85349309,-0.077172168};
-		aside[]={-0.14809421,-4.8486982e-08,0.98897868};
+		pos[]={8218.1689,108.19885,5799.0776};
+		dir[]={0.45690724,-0.69826198,-0.55105895};
+		up[]={0.44568613,0.71584237,-0.53752559};
+		aside[]={-0.76980507,-1.4901161e-08,-0.63827926};
 	};
 };
 binarizationWanted=0;
@@ -41,19 +41,22 @@ addons[]=
 	"WW2_SPE_Core_c_EditorPreviews_c",
 	"WW2_SPE_Assets_c_Characters_Germans_c_GER_Wehrmacht",
 	"A3_Modules_F_Multiplayer",
-	"WW2_SPEX_Assets_c_Vehicles_Trucks_c_Bedford_MWD",
-	"WW2_SPEX_Assets_c_Vehicles_EditorPreviews_c",
 	"WW2_SPE_Assets_c_Vehicles_StaticWeapons_c_Lefh18",
 	"WW2_SPE_Assets_c_Vehicles_ModelConfig_c",
 	"WW2_SPE_Assets_c_Vehicles_SimpleObjects_c",
 	"WW2_SPE_Core_c_Core_c_Eventhandlers",
-	"A3_Modules_F_Curator_Misc"
+	"A3_Modules_F_Curator_Misc",
+	"WW2_SPE_Assets_c_Vehicles_Wheeled_c_OpelBlitz",
+	"WW2_SPE_Assets_c_Vehicles_Pictures_c",
+	"WW2_SPE_Assets_c_Vehicles_Icons_c",
+	"WW2_SPE_Core_c_Core_c_Explosion",
+	"WW2_SPE_Assets_c_Vehicles_Extended_HUD_c"
 };
 class AddonsMetaData
 {
 	class List
 	{
-		items=14;
+		items=17;
 		class Item0
 		{
 			className="A3_Ui_F";
@@ -97,40 +100,55 @@ class AddonsMetaData
 		};
 		class Item7
 		{
-			className="WW2_SPEX_Assets_c_Vehicles_Trucks_c_Bedford_MWD";
-			name="WW2_SPEX_Assets_c_Vehicles_Trucks_c_Bedford_MWD";
-		};
-		class Item8
-		{
-			className="WW2_SPEX_Assets_c_Vehicles_EditorPreviews_c";
-			name="WW2_SPEX_Assets_c_Vehicles_EditorPreviews_c";
-		};
-		class Item9
-		{
 			className="WW2_SPE_Assets_c_Vehicles_StaticWeapons_c_Lefh18";
 			name="WW2_SPE_Assets_c_Vehicles_StaticWeapons_c_Lefh18";
 		};
-		class Item10
+		class Item8
 		{
 			className="WW2_SPE_Assets_c_Vehicles_ModelConfig_c";
 			name="WW2_SPE_Assets_c_Vehicles_ModelConfig_c";
 		};
-		class Item11
+		class Item9
 		{
 			className="WW2_SPE_Assets_c_Vehicles_SimpleObjects_c";
 			name="WW2_SPE_Assets_c_Vehicles_SimpleObjects_c";
 		};
-		class Item12
+		class Item10
 		{
 			className="WW2_SPE_Core_c_Core_c_Eventhandlers";
 			name="WW2_SPE_Core_c_Core_c_Eventhandlers";
 		};
-		class Item13
+		class Item11
 		{
 			className="A3_Modules_F_Curator";
 			name="Arma 3 Zeus Update - Scripted Modules";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
+		};
+		class Item12
+		{
+			className="WW2_SPE_Assets_c_Vehicles_Wheeled_c_OpelBlitz";
+			name="WW2_SPE_Assets_c_Vehicles_Wheeled_c_OpelBlitz";
+		};
+		class Item13
+		{
+			className="WW2_SPE_Assets_c_Vehicles_Pictures_c";
+			name="WW2_SPE_Assets_c_Vehicles_Pictures_c";
+		};
+		class Item14
+		{
+			className="WW2_SPE_Assets_c_Vehicles_Icons_c";
+			name="WW2_SPE_Assets_c_Vehicles_Icons_c";
+		};
+		class Item15
+		{
+			className="WW2_SPE_Core_c_Core_c_Explosion";
+			name="WW2_SPE_Core_c_Core_c_Explosion";
+		};
+		class Item16
+		{
+			className="WW2_SPE_Assets_c_Vehicles_Extended_HUD_c";
+			name="WW2_SPE_Assets_c_Vehicles_Extended_HUD_c";
 		};
 	};
 };
@@ -276,7 +294,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=29;
+		items=30;
 		class Item0
 		{
 			dataType="Marker";
@@ -1455,12 +1473,13 @@ class Mission
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={8210.5,62.600029,5721};
-				angles[]={6.2665229,0.22802925,0.059928458};
+				position[]={8210.5,62.600025,5721};
+				angles[]={6.2665176,0.22802725,0.059934605};
 			};
 			name="B_RES_AIR";
 			id=6839;
 			type="ModuleRespawnVehicle_F";
+			atlOffset=-3.8146973e-06;
 			class CustomAttributes
 			{
 				class Attribute0
@@ -1485,7 +1504,7 @@ class Mission
 						class data
 						{
 							singleType="STRING";
-							value="";
+							value="[""v_car"",_this#0] call f_fnc_assignGear;[ _this#0,  [""Camo4"",1],    [""tent_hide_source"",0,""doorzad_hide"",0]  ] call BIS_fnc_initVehicle;";
 						};
 					};
 				};
@@ -1684,215 +1703,172 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={8219.9453,64.214294,5721.8555};
-				angles[]={6.2665229,0.7557739,0.043306526};
+				position[]={8237.918,66.076187,5783.1997};
+				angles[]={0.0066671576,5.4948549,6.2731848};
 			};
 			side="Empty";
 			flags=4;
 			class Attributes
 			{
+				name="art_2";
+				textures="Camo";
+				dynamicSimulation=1;
 			};
-			id=12075;
-			type="SPEX_GER_Bedford_MWD_Fuel";
-			atlOffset=-0.00036621094;
+			id=12083;
+			type="SPE_leFH18";
+			atlOffset=-0.0090103149;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+									};
+								};
+							};
+						};
+					};
+				};
+				class Attribute1
+				{
+					property="SPE_gunTurning";
+					expression="_this setVariable ['SPE_ARTY_AI_DIR',_value,true]; (_this setVariable ['Enable_Dir',_value,true])";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=1;
+						};
+					};
+				};
+				class Attribute2
+				{
+					property="SPE_DismountWhenEmpty";
+					expression="_this setVariable ['SPE_Static_CloseCombat_NoAmmo_Dismount',_value,true];";
+					class Value
+					{
+						class data
+						{
+							singleType="BOOL";
+							value=0;
+						};
+					};
+				};
+				nAttributes=3;
+			};
 		};
 		class Item14
 		{
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={8215.6943,64.08931,5726.0894};
-				angles[]={6.2698488,0.75352806,0.046633169};
+				position[]={8230.3789,66.168594,5775.3047};
+				angles[]={6.2665176,5.4977174,6.2798514};
 			};
 			side="Empty";
 			flags=4;
 			class Attributes
 			{
-			};
-			id=12076;
-			type="SPEX_GER_Bedford_MWD_Repair";
-			atlOffset=-0.00046157837;
-		};
-		class Item15
-		{
-			dataType="Object";
-			class PositionInfo
-			{
-				position[]={8211.3691,63.917072,5730.3184};
-				angles[]={6.2698536,0.76201218,0.053282689};
-			};
-			side="Empty";
-			flags=4;
-			class Attributes
-			{
-			};
-			id=12077;
-			type="SPEX_GER_Bedford_MWD_Ammo";
-			atlOffset=-8.7738037e-05;
-		};
-		class Item16
-		{
-			dataType="Object";
-			class PositionInfo
-			{
-				position[]={8231.123,63.848026,5705.6904};
-				angles[]={6.1967335,0.37612101,6.2665191};
-			};
-			side="Empty";
-			flags=4;
-			class Attributes
-			{
-				init="[""v_car"",this] call f_fnc_assignGear;";
-				name="NATOCAR_1";
-			};
-			id=12078;
-			type="SPEX_GER_Bedford_MWD";
-			atlOffset=-0.0056915283;
-		};
-		class Item17
-		{
-			dataType="Object";
-			class PositionInfo
-			{
-				position[]={8236.9697,65.69519,5756.4546};
-				angles[]={6.2731905,2.1879389,0.029987715};
-			};
-			side="Empty";
-			flags=4;
-			class Attributes
-			{
-				init="[""v_car"",this] call f_fnc_assignGear;";
-				name="NATOCAR_2";
-			};
-			id=12079;
-			type="SPEX_GER_Bedford_MWD";
-			atlOffset=-0.00051116943;
-		};
-		class Item18
-		{
-			dataType="Object";
-			class PositionInfo
-			{
-				position[]={8243.998,65.894699,5763.6665};
-				angles[]={0.010000871,2.2922862,0.019996032};
-			};
-			side="Empty";
-			flags=4;
-			class Attributes
-			{
-				init="[""v_car"",this] call f_fnc_assignGear;";
-				name="NATOCAR_3";
-			};
-			id=12080;
-			type="SPEX_GER_Bedford_MWD";
-			atlOffset=-0.00037384033;
-		};
-		class Item19
-		{
-			dataType="Object";
-			class PositionInfo
-			{
-				position[]={8250.2285,65.807556,5772.0298};
-				angles[]={0.02666023,2.3891013,0.0033296358};
-			};
-			side="Empty";
-			flags=4;
-			class Attributes
-			{
-				init="[""v_car"",this] call f_fnc_assignGear;";
-				name="NATOCAR_4";
-			};
-			id=12081;
-			type="SPEX_GER_Bedford_MWD";
-			atlOffset=-0.0043182373;
-		};
-		class Item20
-		{
-			dataType="Object";
-			class PositionInfo
-			{
-				position[]={8257.8936,65.629311,5778.6035};
-				angles[]={0.029989703,2.3156364,0.0066682254};
-			};
-			side="Empty";
-			flags=4;
-			class Attributes
-			{
-				init="[""v_car"",this] call f_fnc_assignGear;";
-				name="NATOCAR_5";
-			};
-			id=12082;
-			type="SPEX_GER_Bedford_MWD";
-			atlOffset=-0.0072402954;
-		};
-		class Item21
-		{
-			dataType="Object";
-			class PositionInfo
-			{
-				position[]={8237.918,66.075874,5783.2002};
-				angles[]={0.0066592805,5.4948468,6.2731905};
-			};
-			side="Empty";
-			flags=4;
-			class Attributes
-			{
-				init="[this] spawn {" \n "sleep 1;" \n " _this spawn fnc_add_projectiles_events;" \n "};" \n "";
-			};
-			id=12083;
-			type="SPE_leFH18";
-			atlOffset=-0.0093231201;
-			class CustomAttributes
-			{
-				class Attribute0
-				{
-					property="SPE_gunTurning";
-					expression="_this setVariable ['SPE_ARTY_AI_DIR',_value,true]; (_this setVariable ['Enable_Dir',_value,true])";
-					class Value
-					{
-						class data
-						{
-							singleType="BOOL";
-							value=1;
-						};
-					};
-				};
-				class Attribute1
-				{
-					property="SPE_DismountWhenEmpty";
-					expression="_this setVariable ['SPE_Static_CloseCombat_NoAmmo_Dismount',_value,true];";
-					class Value
-					{
-						class data
-						{
-							singleType="BOOL";
-							value=0;
-						};
-					};
-				};
-				nAttributes=2;
-			};
-		};
-		class Item22
-		{
-			dataType="Object";
-			class PositionInfo
-			{
-				position[]={8230.3789,66.167114,5775.3047};
-				angles[]={6.2665191,5.4977098,6.2798557};
-			};
-			side="Empty";
-			flags=4;
-			class Attributes
-			{
-				init="[this] spawn {" \n "sleep 1;" \n " _this spawn fnc_add_projectiles_events;" \n "};" \n "";
+				name="art_1";
+				textures="Camo";
+				dynamicSimulation=1;
 			};
 			id=12084;
 			type="SPE_leFH18";
-			atlOffset=-0.0014801025;
 			class CustomAttributes
 			{
 				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+									};
+								};
+							};
+						};
+					};
+				};
+				class Attribute1
 				{
 					property="SPE_gunTurning";
 					expression="_this setVariable ['SPE_ARTY_AI_DIR',_value,true]; (_this setVariable ['Enable_Dir',_value,true])";
@@ -1905,7 +1881,7 @@ class Mission
 						};
 					};
 				};
-				class Attribute1
+				class Attribute2
 				{
 					property="SPE_DismountWhenEmpty";
 					expression="_this setVariable ['SPE_Static_CloseCombat_NoAmmo_Dismount',_value,true];";
@@ -1918,10 +1894,10 @@ class Mission
 						};
 					};
 				};
-				nAttributes=2;
+				nAttributes=3;
 			};
 		};
-		class Item23
+		class Item15
 		{
 			dataType="Object";
 			class PositionInfo
@@ -1933,7 +1909,9 @@ class Mission
 			flags=4;
 			class Attributes
 			{
-				init="[this] spawn {" \n "sleep 1;" \n " _this spawn fnc_add_projectiles_events;" \n "};" \n "";
+				name="art_0";
+				textures="Camo";
+				dynamicSimulation=1;
 			};
 			id=12085;
 			type="SPE_leFH18";
@@ -1942,6 +1920,56 @@ class Mission
 			{
 				class Attribute0
 				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+									};
+								};
+							};
+						};
+					};
+				};
+				class Attribute1
+				{
 					property="SPE_gunTurning";
 					expression="_this setVariable ['SPE_ARTY_AI_DIR',_value,true]; (_this setVariable ['Enable_Dir',_value,true])";
 					class Value
@@ -1953,7 +1981,7 @@ class Mission
 						};
 					};
 				};
-				class Attribute1
+				class Attribute2
 				{
 					property="SPE_DismountWhenEmpty";
 					expression="_this setVariable ['SPE_Static_CloseCombat_NoAmmo_Dismount',_value,true];";
@@ -1966,29 +1994,81 @@ class Mission
 						};
 					};
 				};
-				nAttributes=2;
+				nAttributes=3;
 			};
 		};
-		class Item24
+		class Item16
 		{
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={8244.9746,65.845009,5790.7642};
-				angles[]={0.0099949092,5.4920211,6.2565274};
+				position[]={8244.9746,65.844872,5790.7646};
+				angles[]={0.010000736,5.4920278,6.2565341};
 			};
 			side="Empty";
 			flags=4;
 			class Attributes
 			{
-				init="[this] spawn {" \n "sleep 1;" \n " _this spawn fnc_add_projectiles_events;" \n "};" \n "";
+				name="art_3";
+				textures="Camo";
+				dynamicSimulation=1;
 			};
 			id=12086;
 			type="SPE_leFH18";
-			atlOffset=-0.0098724365;
+			atlOffset=-0.010002136;
 			class CustomAttributes
 			{
 				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+									};
+								};
+							};
+						};
+					};
+				};
+				class Attribute1
 				{
 					property="SPE_gunTurning";
 					expression="_this setVariable ['SPE_ARTY_AI_DIR',_value,true]; (_this setVariable ['Enable_Dir',_value,true])";
@@ -2001,7 +2081,7 @@ class Mission
 						};
 					};
 				};
-				class Attribute1
+				class Attribute2
 				{
 					property="SPE_DismountWhenEmpty";
 					expression="_this setVariable ['SPE_Static_CloseCombat_NoAmmo_Dismount',_value,true];";
@@ -2014,16 +2094,16 @@ class Mission
 						};
 					};
 				};
-				nAttributes=2;
+				nAttributes=3;
 			};
 		};
-		class Item25
+		class Item17
 		{
 			dataType="Logic";
 			class PositionInfo
 			{
 				position[]={8240.5,64.650002,5768.5};
-				angles[]={0.0099949092,6.2799387,0.0099949092};
+				angles[]={0.010000736,6.2799387,0.010000736};
 			};
 			name="B_RES_CAR_1";
 			id=12096;
@@ -2052,7 +2132,7 @@ class Mission
 						class data
 						{
 							singleType="STRING";
-							value="[""v_car"",_this#0] call f_fnc_assignGear;[_this#0] spawn fnc_add_projectiles_events; ";
+							value="[""v_car"",_this#0] call f_fnc_assignGear;[_this#0] spawn fnc_add_projectiles_events; [   _this#0,   [""Camo"",1],    true  ] call BIS_fnc_initVehicle;";
 						};
 					};
 				};
@@ -2163,7 +2243,7 @@ class Mission
 				nAttributes=10;
 			};
 		};
-		class Item26
+		class Item18
 		{
 			dataType="Logic";
 			class PositionInfo
@@ -2309,7 +2389,7 @@ class Mission
 				nAttributes=10;
 			};
 		};
-		class Item27
+		class Item19
 		{
 			dataType="Logic";
 			class PositionInfo
@@ -2323,7 +2403,7 @@ class Mission
 			type="ModuleCoverMap_F";
 			atlOffset=-28.443806;
 		};
-		class Item28
+		class Item20
 		{
 			dataType="Layer";
 			name="Layer 565";
@@ -2334,15 +2414,15 @@ class Mission
 				class Item0
 				{
 					dataType="Marker";
-					position[]={8392,37.353001,10007.5};
+					position[]={8440.7871,37.353001,10310.898};
 					name="objective_area";
 					markerType="RECTANGLE";
 					type="";
 					alpha=0;
-					a=3000;
-					b=1500;
+					a=3490.1931;
+					b=1580.374;
 					id=12087;
-					atlOffset=-0.00037384033;
+					atlOffset=-9.8112869;
 					class CustomAttributes
 					{
 						class Attribute0
@@ -2363,7 +2443,837 @@ class Mission
 				};
 			};
 			id=12337;
+			atlOffset=-9.8112869;
+		};
+		class Item21
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={8250.2256,66.729919,5772.0522};
+				angles[]={0.02666023,2.3891013,0.0033296358};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				init="[""v_car"",this] call f_fnc_assignGear;";
+				name="NATOCAR_4";
+				textures="Camo4";
+				dynamicSimulation=1;
+			};
+			id=12426;
+			type="SPE_OpelBlitz";
+			atlOffset=-0.0043182373;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo4";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=4;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="tent_hide_source";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+											class Item2
+											{
+												class data
+												{
+													singleType="STRING";
+													value="doorzad_hide";
+												};
+											};
+											class Item3
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+										};
+									};
+								};
+							};
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item22
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={8243.9756,66.817055,5763.6733};
+				angles[]={0.010000871,2.2922862,0.019996032};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				init="[""v_car"",this] call f_fnc_assignGear;";
+				name="NATOCAR_3";
+				textures="Camo4";
+				dynamicSimulation=1;
+			};
+			id=12427;
+			type="SPE_OpelBlitz";
 			atlOffset=-0.00037384033;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo4";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=4;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="tent_hide_source";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+											class Item2
+											{
+												class data
+												{
+													singleType="STRING";
+													value="doorzad_hide";
+												};
+											};
+											class Item3
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+										};
+									};
+								};
+							};
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item23
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={8257.8877,66.55159,5778.6289};
+				angles[]={0.029989703,2.3156364,0.0066682254};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				init="[""v_car"",this] call f_fnc_assignGear;";
+				name="NATOCAR_5";
+				textures="Camo4";
+				dynamicSimulation=1;
+			};
+			id=12428;
+			type="SPE_OpelBlitz";
+			atlOffset=-0.0072402954;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo4";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=4;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="tent_hide_source";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+											class Item2
+											{
+												class data
+												{
+													singleType="STRING";
+													value="doorzad_hide";
+												};
+											};
+											class Item3
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+										};
+									};
+								};
+							};
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item24
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={8236.9424,66.61734,5756.4429};
+				angles[]={6.2731905,2.1879389,0.029987715};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				init="[""v_car"",this] call f_fnc_assignGear;";
+				name="NATOCAR_2";
+				textures="Camo4";
+				dynamicSimulation=1;
+			};
+			id=12429;
+			type="SPE_OpelBlitz";
+			atlOffset=-0.00051116943;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo4";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=4;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="tent_hide_source";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+											class Item2
+											{
+												class data
+												{
+													singleType="STRING";
+													value="doorzad_hide";
+												};
+											};
+											class Item3
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+										};
+									};
+								};
+							};
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item25
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={8231.1377,64.766602,5705.6084};
+				angles[]={6.1967392,0.37611845,6.2665176};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				init="[""v_car"",this] call f_fnc_assignGear;";
+				name="NATOCAR_1";
+				textures="Camo4";
+				dynamicSimulation=1;
+			};
+			id=12430;
+			type="SPE_OpelBlitz";
+			atlOffset=-0.0060005188;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo4";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=4;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="tent_hide_source";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+											class Item2
+											{
+												class data
+												{
+													singleType="STRING";
+													value="doorzad_hide";
+												};
+											};
+											class Item3
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+										};
+									};
+								};
+							};
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item26
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={8218.9111,65.111893,5722.9634};
+				angles[]={6.2665229,0.75577992,0.043306526};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				textures="Camo4";
+				dynamicSimulation=1;
+			};
+			id=12431;
+			type="SPE_OpelBlitz_Fuel";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo4";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="tent_hide_source";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+							};
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item27
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={8215.667,64.669708,5726.0791};
+				angles[]={6.2698507,0.75352842,0.046635196};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				textures="Camo4";
+				dynamicSimulation=1;
+			};
+			id=12432;
+			type="SPE_OpelBlitz_Repair";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo4";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+									};
+								};
+							};
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item28
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={8211.3193,64.838364,5730.3032};
+				angles[]={6.2698507,0.76201075,0.053284902};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				textures="Camo4";
+				dynamicSimulation=1;
+			};
+			id=12433;
+			type="SPE_OpelBlitz_Ammo";
+			atlOffset=-3.8146973e-06;
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="VehicleCustomization";
+					expression="if (local _this) then {([_this] + _value + [true]) call (uinamespace getvariable 'BIS_fnc_initVehicle')};";
+					class Value
+					{
+						class data
+						{
+							singleType="ARRAY";
+							class value
+							{
+								items=2;
+								class Item0
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="Camo4";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=1;
+												};
+											};
+										};
+									};
+								};
+								class Item1
+								{
+									class data
+									{
+										singleType="ARRAY";
+										class value
+										{
+											items=2;
+											class Item0
+											{
+												class data
+												{
+													singleType="STRING";
+													value="tent_hide_source";
+												};
+											};
+											class Item1
+											{
+												class data
+												{
+													singleType="SCALAR";
+													value=0;
+												};
+											};
+										};
+									};
+								};
+							};
+						};
+					};
+				};
+				nAttributes=1;
+			};
+		};
+		class Item29
+		{
+			dataType="Trigger";
+			position[]={8412.7588,59.399841,3774.051};
+			class Attributes
+			{
+				onActivation="            [""End4""] call BIS_fnc_endMissionServer;  " \n "";
+				sizeA=3023.77;
+				sizeB=427.94901;
+				timeout[]={30,60,60};
+				activationBy="ANYPLAYER";
+				isRectangle=1;
+				isServerOnly=1;
+			};
+			id=12434;
+			type="EmptyDetectorAreaR50";
+			atlOffset=6.355999;
 		};
 	};
 	class Connections
@@ -2378,7 +3288,7 @@ class Mission
 			class Item0
 			{
 				linkID=0;
-				item0=12077;
+				item0=12433;
 				item1=6839;
 				class CustomData
 				{
@@ -2388,7 +3298,7 @@ class Mission
 			class Item1
 			{
 				linkID=1;
-				item0=12075;
+				item0=12431;
 				item1=6839;
 				class CustomData
 				{
@@ -2398,7 +3308,7 @@ class Mission
 			class Item2
 			{
 				linkID=2;
-				item0=12076;
+				item0=12432;
 				item1=6839;
 				class CustomData
 				{
@@ -2449,7 +3359,7 @@ class Mission
 			{
 				linkID=7;
 				item0=12098;
-				item1=12079;
+				item1=12429;
 				class CustomData
 				{
 					type="Sync";
@@ -2458,7 +3368,7 @@ class Mission
 			class Item8
 			{
 				linkID=8;
-				item0=12080;
+				item0=12427;
 				item1=12098;
 				class CustomData
 				{
@@ -2468,7 +3378,7 @@ class Mission
 			class Item9
 			{
 				linkID=9;
-				item0=12081;
+				item0=12426;
 				item1=12098;
 				class CustomData
 				{
@@ -2478,7 +3388,7 @@ class Mission
 			class Item10
 			{
 				linkID=10;
-				item0=12082;
+				item0=12428;
 				item1=12098;
 				class CustomData
 				{
@@ -2488,7 +3398,7 @@ class Mission
 			class Item11
 			{
 				linkID=11;
-				item0=12078;
+				item0=12430;
 				item1=12098;
 				class CustomData
 				{

@@ -31,8 +31,8 @@
 	class End4
 	{
 		title = "Partial Completion";
-		subtitle = "You did some things";
-		description = "But it was not enough, the mission was not completed.";
+		subtitle = "You were not fast enough to hit of all the TRPs.";
+		description = "You hit some of the TRPs. But not enough to push them back. Now Berlin will fall in 1944!";
 		pictureBackground = "\a3\Ui_f\data\GUI\Cfg\Debriefing\debriefingBackground_co.paa";
 		picture = "\a3\Ui_f\data\GUI\Cfg\Hints\Rules_ca.paa";
 		pictureColor[] = {1,1,1,1};
